@@ -1,75 +1,129 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Straw Hats</title>
-    <link rel="stylesheet" href="../../../style.css">
-</head>
-<body>
-
-    <h1>🏴‍☠️ Straw Hat Pirates</h1>
-
-    <section class="features">
-
-        <div class="card">
-          <img src="../../../luffy.jpg"onclick="openPopup(this.src)">
-            <h3>Monkey D. Luffy</h3>
-        </div>
-
-        <div class="card">
-           <img src="../../../zoro.jpg"onclick="openPopup(this.src)">
-            <h3>Roronoa Zoro</h3>
-        </div>
-
-        <div class="card">
-          <img src="../../../sanji.jpg"onclick="openPopup(this.src)">
-            <h3>Sanji</h3>
-        </div>
-
-        <div class="card">
-            <img src="../../../nami.jpg"onclick="openPopup(this.src)">
-            <h3>Cat Burglar Nami</h3>
-        </div>
-
-          <div class="card">
-            <img src="../../../usopp.jpg"onclick="openPopup(this.src)">
-            <h3>God Usoupp</h3>
-        </div>
-
-          <div class="card">
-           <img src="../../../chopper.jpg"onclick="openPopup(this.src)">
-            <h3>Tony Tony Chopper</h3>
-        </div>
-
-          <div class="card">
-           <img src="../../../robin.jpg"onclick="openPopup(this.src)">
-            <h3>Nico Robin</h3>
-        </div>
-
-          <div class="card">
-           <img src="../../../franky.jpg"onclick="openPopup(this.src)">
-            <h3>Franky</h3>
-        </div>
-
-          <div class="card">
-            <img src="../../../brook.jpg"onclick="openPopup(this.src)">
-            <h3>Sk• Brook</h3>
-        </div>
-
-          <div class="card">
-            <img src="../../../jinbe.jpg"onclick="openPopup(this.src)">
-            <h3>Warlord Jimbei/Jinbe</h3>
-        </div>
-
-
-
-    </section>
-
-    <button onclick="location.href='../'">⬅ Back</button>
-
-    <div id="popup" onclick="closePopup()">
-    <img id="popupImg">
-</div>
-    <script src="../../../script.js"></script>
-</body>>
-    
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171915" />
+    <title>Straw Hat poster wall — Rugwed</title>
+    <meta
+      name="description"
+      content="Rugwed’s portfolio. Computer science in Chandrapur, code in Java and C++, and a personal anime hall of fame."
+    />
+    <link rel="stylesheet" href="../../../style.css" />
+    <script defer src="../../../script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <header>
+      <a class="brand" href="../../../index.html" aria-label="Rugwed home"
+        ><b class="mark">R</b>rugwed<span>.xd</span></a
+      >
+      <nav aria-label="Portfolio">
+        <a href="../../../index.html#about">About</a
+        ><a href="../../../index.html#code">Code</a
+        ><a href="../../../index.html#anime">Anime</a>
+      </nav>
+      <a class="github" href="https://github.com/rugwedxd">GitHub</a>
+    </header>
+    <main class="wrap section" id="main">
+      <a class="back" href="../../../index.html#code">← Back to portfolio</a>
+      <p class="eyebrow">Coding project / One Piece</p>
+      <h1 class="gallery-title">Straw Hat <em>poster wall.</em></h1>
+      <p class="copy">Choose a crew member to open their wanted poster.</p>
+      <div class="crew">
+        <button
+          data-title="Monkey D. Luffy"
+          data-scene="../../../luffy.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../luffy.jpg" alt="" /><span
+            >Monkey D. Luffy</span
+          ></button
+        ><button
+          data-title="Roronoa Zoro"
+          data-scene="../../../zoro.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../zoro.jpg" alt="" /><span
+            >Roronoa Zoro</span
+          ></button
+        ><button
+          data-title="Nami"
+          data-scene="../../../nami.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../nami.jpg" alt="" /><span
+            >Nami</span
+          ></button
+        ><button
+          data-title="Usopp"
+          data-scene="../../../usopp.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../usopp.jpg" alt="" /><span
+            >Usopp</span
+          ></button
+        ><button
+          data-title="Sanji"
+          data-scene="../../../sanji.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../sanji.jpg" alt="" /><span
+            >Sanji</span
+          ></button
+        ><button
+          data-title="Tony Tony Chopper"
+          data-scene="../../../chopper.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../chopper.jpg" alt="" /><span
+            >Tony Tony Chopper</span
+          ></button
+        ><button
+          data-title="Nico Robin"
+          data-scene="../../../robin.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../robin.jpg" alt="" /><span
+            >Nico Robin</span
+          ></button
+        ><button
+          data-title="Franky"
+          data-scene="../../../franky.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../franky.jpg" alt="" /><span
+            >Franky</span
+          ></button
+        ><button
+          data-title="Brook"
+          data-scene="../../../brook.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../brook.jpg" alt="" /><span
+            >Brook</span
+          ></button
+        ><button
+          data-title="Jinbe"
+          data-scene="../../../jinbe.jpg"
+          data-note="Straw Hat Pirates"
+        >
+          <img loading="lazy" src="../../../jinbe.jpg" alt="" /><span
+            >Jinbe</span
+          >
+        </button>
+      </div>
+    </main>
+    <dialog>
+      <button class="close" aria-label="Close poster">×</button
+      ><img class="large-image" alt="" />
+      <h3></h3>
+      <p></p>
+    </dialog>
+    <footer>
+      <a class="brand" href="../../../index.html">rugwed.xd</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
 </html>

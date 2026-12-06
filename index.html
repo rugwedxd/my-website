@@ -1,42 +1,341 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>rug</title>
-
-    <!-- 🔗 CSS CONNECTED HERE -->
-   <link rel="stylesheet" href="../../../style.css">>
-</head>
-
-<body>
-<div class="hero">
-    <p>Hello, I'm</p>
-    <h1>Rugwed</h1>
-
-    <p id="typing"></p>
-
-    <button onclick="location.href='coding/'">Explore</button>
-</div>
-
-    <section class="features">
-        <div class="card" onclick="location.href='coding'">
-    <h2>💻 Coding</h2>
-    <p>Learning programming daily.</p>
-</div>
-
-     <div class="card" onclick="location.href='gaming'">
-    <h2>🎮 Gaming</h2>
-    <p>Minecraft Player</p>
-</div>
-
-        <d<div class="card" onclick="location.href='fitness'">
-    <h2>🏋️‍♂️ Fitness</h2>
-    <p>Building strength & discipline.</p>
-</div>
-    </section>
-
-    <!-- 🔗 JS CONNECTED HERE -->
-    <script src="script.js"></script>
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#171915" />
+    <title>Rugwed — Personal portfolio</title>
+    <meta
+      name="description"
+      content="Rugwed’s portfolio. Computer science in Chandrapur, code in Java and C++, and a personal anime hall of fame."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="top"></div>
+    <header>
+      <a class="brand" href="index.html" aria-label="Rugwed home"
+        ><b class="mark">R</b>rugwed<span>.xd</span></a
+      >
+      <nav aria-label="Portfolio">
+        <a href="index.html#about">About</a><a href="index.html#code">Code</a
+        ><a href="index.html#anime">Anime</a>
+      </nav>
+      <a class="github" href="https://github.com/rugwedxd">GitHub</a>
+    </header>
+    <main id="main">
+      <section class="hero wrap">
+        <figure class="portrait">
+          <div class="frame">
+            <div class="radials" aria-hidden="true"></div>
+            <div class="trace trace-a"></div>
+            <div class="trace trace-b"></div>
+            <img
+              class="subject"
+              src="assets/rugwed.webp"
+              alt="Rugwed adjusting his sunglasses"
+              fetchpriority="high"
+            /><i class="cross tl"></i><i class="cross tr"></i
+            ><i class="cross bl"></i><i class="cross br"></i
+            ><svg class="signature" viewBox="0 0 200 100" aria-hidden="true">
+              <path
+                d="M8 82Q54 -6 74 10T44 64Q82 39 81 52L62 81Q88 50 94 55T88 73L111 55Q110 75 122 65L148 48L132 70L174 50M42 82L193 38"
+              />
+            </svg>
+          </div>
+        </figure>
+        <div class="intro">
+          <p class="eyebrow"><i></i> CSE STUDENT · CHANDRAPUR, IN</p>
+          <h1>Rugwed<span>.</span></h1>
+          <p class="lead">
+            I study <strong>Computer Science &amp; Engineering</strong> in
+            Chandrapur. I write code, watch anime, and want to learn every
+            language I can.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#code">Explore my code</a
+            ><a class="subtle" href="#about">Meet me</a>
+          </div>
+        </div>
+      </section>
+      <div class="ticker" aria-hidden="true">
+        <div>
+          <span
+            >JAVA <i>✳</i> C++ <i>✳</i> COMPUTER SCIENCE <i>✳</i> ANIME
+            <i>✳</i> CHANDRAPUR <i>✳</i></span
+          ><span
+            >JAVA <i>✳</i> C++ <i>✳</i> COMPUTER SCIENCE <i>✳</i> ANIME
+            <i>✳</i> CHANDRAPUR <i>✳</i></span
+          ><span
+            >JAVA <i>✳</i> C++ <i>✳</i> COMPUTER SCIENCE <i>✳</i> ANIME
+            <i>✳</i> CHANDRAPUR <i>✳</i></span
+          ><span
+            >JAVA <i>✳</i> C++ <i>✳</i> COMPUTER SCIENCE <i>✳</i> ANIME
+            <i>✳</i> CHANDRAPUR <i>✳</i></span
+          >
+        </div>
+      </div>
+      <section id="about" class="campus-section">
+        <div class="wrap campus">
+          <div>
+            <p class="eyebrow">About me</p>
+            <h2>Where I<br /><em>study.</em></h2>
+            <p class="copy">
+              I’m studying B.Tech in Computer Science and Engineering at Rajiv
+              Gandhi College of Engineering, <strong>Chandrapur.</strong>
+            </p>
+            <svg class="route" viewBox="0 0 420 75" aria-hidden="true">
+              <path
+                pathLength="1"
+                d="M2 12C112 12 54 64 155 62S280 20 413 22"
+              />
+              <circle cx="413" cy="22" r="5" />
+            </svg>
+          </div>
+          <figure class="college">
+            <img
+              src="assets/campus.webp"
+              loading="lazy"
+              alt="The entrance to my college in Chandrapur, framed by palm trees"
+            />
+            <figcaption>
+              Rajiv Gandhi College of Engineering · Chandrapur
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="languages" class="wrap section">
+        <p class="eyebrow">Programming languages</p>
+        <h2>My favourites<span>.</span></h2>
+        <div class="favorites">
+          <span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/java.svg"
+              alt=""
+            />Java</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/cplusplus.svg"
+              alt=""
+            />C++</span
+          >
+        </div>
+        <p class="dream">
+          My dream is to learn as many programming languages as I can and become
+          <em>one of the greatest programmers in history.</em>
+        </p>
+        <div class="language-field">
+          <span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/python.svg"
+              alt=""
+            />Python</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/javascript.svg"
+              alt=""
+            />JavaScript</span
+          ><span class="lang"
+            ><img loading="lazy" src="assets/languages/go.svg" alt="" />Go</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/kotlin.svg"
+              alt=""
+            />Kotlin</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/rust.svg"
+              alt=""
+            />Rust</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/csharp.svg"
+              alt=""
+            />C#</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/swift.svg"
+              alt=""
+            />Swift</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/ruby.svg"
+              alt=""
+            />Ruby</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/typescript.svg"
+              alt=""
+            />TypeScript</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/dart.svg"
+              alt=""
+            />Dart</span
+          ><span class="lang"
+            ><img
+              loading="lazy"
+              src="assets/languages/php.svg"
+              alt=""
+            />PHP</span
+          ><span class="lang"
+            ><img loading="lazy" src="assets/languages/c.svg" alt="" />C</span
+          >
+        </div>
+      </section>
+      <section class="project-section" id="code">
+        <div class="wrap project">
+          <div>
+            <p class="eyebrow">Coding project</p>
+            <h2>Straw Hat<br /><em>poster wall.</em></h2>
+            <p class="copy">
+              A wanted poster for every member of the crew. I built a gallery
+              where you can open each bounty for a closer look.
+            </p>
+            <a class="primary" href="coding/onepiece/strawhats/"
+              >Open the gallery</a
+            >
+          </div>
+          <a
+            class="poster-stack"
+            aria-label="Explore the Straw Hat poster gallery"
+            href="coding/onepiece/strawhats/"
+            ><img src="zoro.jpg" alt="" /><img src="nami.jpg" alt="" /><img
+              src="luffy.jpg"
+              alt=""
+          /></a>
+        </div>
+      </section>
+      <section id="anime" class="wrap section">
+        <p class="eyebrow">My top three</p>
+        <h2>Anime hall <em>of fame.</em></h2>
+        <div class="spotlights">
+          <button
+            class="spot"
+            data-title="Gintama"
+            data-scene="assets/anime/gintama-scene.webp"
+            data-note="Benizakura arc"
+          >
+            <img loading="lazy" src="assets/anime/gintama.webp" alt="" /><span
+              class="spot-title"
+              >Gintama</span
+            ><span class="expand" aria-hidden="true">＋</span></button
+          ><button
+            class="spot"
+            data-title="Black Clover"
+            data-scene="assets/anime/black-clover-scene.webp"
+            data-note="Asta & Yuno"
+          >
+            <img
+              loading="lazy"
+              src="assets/anime/black-clover.webp"
+              alt=""
+            /><span class="spot-title">Black Clover</span
+            ><span class="expand" aria-hidden="true">＋</span></button
+          ><button
+            class="spot"
+            data-title="One Piece"
+            data-scene="assets/anime/one-piece-scene.webp"
+            data-note="Arlong Park arc"
+          >
+            <img loading="lazy" src="assets/anime/one-piece.webp" alt="" /><span
+              class="spot-title"
+              >One Piece</span
+            ><span class="expand" aria-hidden="true">＋</span>
+          </button>
+        </div>
+        <div class="shelf-head">
+          <h3>Also watched.</h3>
+          <div>
+            <button class="step" data-step="-1" aria-label="Previous posters">
+              ←</button
+            ><button class="step" data-step="1" aria-label="Next posters">
+              →
+            </button>
+          </div>
+        </div>
+        <div class="shelf" tabindex="0" aria-label="Watched anime posters">
+          <figure>
+            <img loading="lazy" src="assets/anime/sakamoto.webp" alt="" />
+            <figcaption>Sakamoto Days</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/demon-slayer.webp" alt="" />
+            <figcaption>Demon Slayer</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/solo-leveling.webp" alt="" />
+            <figcaption>Solo Leveling</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/my-hero.webp" alt="" />
+            <figcaption>My Hero Academia</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/dragon-ball.webp" alt="" />
+            <figcaption>Dragon Ball · all series</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/dr-stone.webp" alt="" />
+            <figcaption>Dr. Stone</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/kaiju.webp" alt="" />
+            <figcaption>Kaiju No. 8</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/one-punch.webp" alt="" />
+            <figcaption>One Punch Man</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/dandadan.webp" alt="" />
+            <figcaption>Dandadan</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/jujutsu.webp" alt="" />
+            <figcaption>Jujutsu Kaisen</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/naruto.webp" alt="" />
+            <figcaption>Naruto</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/shippuden.webp" alt="" />
+            <figcaption>Naruto Shippuden</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/hunter.webp" alt="" />
+            <figcaption>Hunter × Hunter</figcaption>
+          </figure>
+          <figure>
+            <img loading="lazy" src="assets/anime/gachiakuta.webp" alt="" />
+            <figcaption>Gachiakuta</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <button class="close" aria-label="Close image">×</button
+      ><img class="large-image" alt="" />
+      <h3></h3>
+      <p></p>
+    </dialog>
+    <footer>
+      <a class="brand" href="index.html">rugwed.xd</a
+      ><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
 </html>

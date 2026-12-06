@@ -1,64 +1,96 @@
-function openPopup(src) {
-  const popup = document.getElementById("popup");
-  const img = document.getElementById("popupImg");
-
-  popup.style.display = "flex";
-  img.src = src;
-
-  setTimeout(() => {
-    img.style.transform = "scale(1)";
-  }, 10);
-}
-
-function closePopup() {
-  const popup = document.getElementById("popup");
-  const img = document.getElementById("popupImg");
-
-  img.style.transform = "scale(0.8)";
-  setTimeout(() => {
-    popup.style.display = "none";
-  }, 200);
-}const texts = [
-  "I'm a C/C++ Developer.",
-  "I'm a Python Developer.",
-  "I'm a Video Editor.",
-  "I'm a Minecraft Player.",
-  "I'm a Student.",
-  "I'm a Frontend Developer."
-];
-
-let index = 0;
-let charIndex = 0;
-let currentText = "";
-let isDeleting = false;
-
-function typeEffect() {
-  const typingElement = document.getElementById("typing");
-
-  if (!typingElement) return;
-
-  if (!isDeleting) {
-    currentText = texts[index].substring(0, charIndex++);
-  } else {
-    currentText = texts[index].substring(0, charIndex--);
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const campus = document.querySelector(".campus");
+if (campus) {
+  const favourites = document.querySelector(".favorites");
+  let nextFrame = 0;
+  function updateCampus() {
+    nextFrame = 0;
+    const focus = Math.min(
+      1,
+      Math.max(
+        0,
+        (innerHeight * 0.82 - favourites.getBoundingClientRect().top) /
+          (innerHeight * 0.44),
+      ),
+    );
+    favourites.style.setProperty("--spread", (1 - focus) * 24 + "px");
+    favourites.style.setProperty("--turn", (1 - focus) * 7 + "deg");
+    const box = campus.getBoundingClientRect();
+    const progress = Math.min(
+      1,
+      Math.max(0, (innerHeight - box.top) / (innerHeight * 0.68)),
+    );
+    campus.style.setProperty("--line-progress", 1 - progress);
+    campus.style.setProperty("--rise", (1 - progress) * 65 + "px");
+    campus.style.setProperty("--tilt", -9 + 7 * progress + "deg");
+    campus.style.setProperty("--reveal", (1 - progress) * 30 + "%");
   }
-
-  typingElement.textContent = currentText;
-
-  let speed = isDeleting ? 50 : 100;
-
-  if (!isDeleting && charIndex === texts[index].length) {
-    speed = 1500;
-    isDeleting = true;
-  } else if (isDeleting && charIndex === 0) {
-    isDeleting = false;
-    index = (index + 1) % texts.length;
-    speed = 500;
-  }
-
-  setTimeout(typeEffect, speed);
+  const queueUpdate = () => {
+    if (!nextFrame) nextFrame = requestAnimationFrame(updateCampus);
+  };
+  addEventListener("scroll", queueUpdate, { passive: true });
+  addEventListener("resize", queueUpdate);
+  updateCampus();
+  const field = document.querySelector(".language-field");
+  Array.from(field.children).forEach((chip, i) =>
+    chip.style.setProperty("--i", i),
+  );
+  const observer = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      field.classList.add("reveal");
+      observer.disconnect();
+    }
+  });
+  observer.observe(field);
 }
-
-typeEffect();
-
-
+const shelf = document.querySelector(".shelf");
+if (shelf) {
+  const buttons = Array.from(document.querySelectorAll(".step"));
+  function updateButtons() {
+    buttons[0].disabled = shelf.scrollLeft < 2;
+    buttons[1].disabled =
+      shelf.scrollLeft + shelf.clientWidth >= shelf.scrollWidth - 2;
+  }
+  buttons.forEach((button) =>
+    button.addEventListener("click", () => {
+      shelf.scrollBy({
+        left: Number(button.dataset.step) * shelf.clientWidth * 0.85,
+        behavior: motionPreference.matches ? "instant" : "smooth",
+      });
+    }),
+  );
+  shelf.addEventListener("scroll", updateButtons, { passive: true });
+  new ResizeObserver(updateButtons).observe(shelf);
+  updateButtons();
+}
+const viewer = document.querySelector("dialog");
+if (viewer) {
+  const image = viewer.querySelector("img");
+  const title = viewer.querySelector("h3");
+  title.id = "viewer-title";
+  viewer.setAttribute("aria-labelledby", title.id);
+  document.querySelectorAll("[data-scene]").forEach((card) => {
+    card.addEventListener("click", () => {
+      title.textContent = card.dataset.title;
+      viewer.querySelector("p").textContent = card.dataset.note;
+      image.src = card.dataset.scene;
+      image.alt = card.dataset.title + " — " + card.dataset.note;
+      viewer.showModal();
+    });
+  });
+  viewer
+    .querySelector(".close")
+    .addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) {
+      const box = viewer.getBoundingClientRect();
+      if (
+        event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom
+      )
+        viewer.close();
+    }
+  });
+}
