@@ -102,7 +102,6 @@ header,
 footer,
 nav,
 .brand,
-.github,
 .actions,
 .eyebrow,
 .shelf-head,
@@ -120,9 +119,6 @@ header {
   font-size: 1.3rem;
   letter-spacing: -0.07em;
 }
-.brand > span {
-  color: var(--muted);
-}
 .mark {
   font: 800 1.65rem/0.9 var(--display);
   font-style: italic;
@@ -132,7 +128,6 @@ header {
   background: var(--lime);
   width: 33px;
   height: 33px;
-  margin-right: 10px;
   transform: skewX(-9deg);
   border-radius: 5px;
 }
@@ -140,7 +135,6 @@ nav {
   gap: clamp(22px, 3vw, 48px);
 }
 nav a,
-.github,
 .subtle,
 .primary {
   font-weight: 650;
@@ -150,16 +144,6 @@ nav a:hover,
 .subtle:hover,
 footer a:hover {
   color: var(--lime);
-}
-.github {
-  gap: 0.6rem;
-  border: 1px solid #73776a;
-  border-radius: 100px;
-  padding: 7px 17px;
-}
-.github:hover {
-  background: var(--paper);
-  color: var(--bg);
 }
 .hero {
   display: grid;
@@ -757,10 +741,6 @@ footer {
   .favorites .lang {
     padding: 12px;
   }
-  .github {
-    font-size: 0.82rem;
-    padding: 5px 10px;
-  }
   nav {
     gap: 13px;
   }
@@ -770,7 +750,6 @@ footer {
   .mark {
     width: 24px;
     height: 26px;
-    margin-right: 5px;
   }
   .brand {
     font-size: 1.1rem;
@@ -780,9 +759,6 @@ footer {
   }
 }
 @media (max-width: 360px) {
-  .brand .mark {
-    display: none;
-  }
   nav {
     gap: 9px;
   }
