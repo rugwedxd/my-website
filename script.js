@@ -1,4 +1,5 @@
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+installTheme();
 const campus = document.querySelector(".campus");
 if (campus) {
   const favourites = document.querySelector(".favorites");
@@ -97,9 +98,7 @@ if (viewer) {
 // Seasonal controls shared by the portfolio, projects and gallery.
 function installTheme() {
   const root = document.documentElement;
-  const toggle = document.createElement("button");
-  toggle.className = "theme-switch";
-  document.body.append(toggle);
+  const toggle = document.querySelector(".theme-switch");
   let removeDecorations;
   function apply(enabled) {
     removeDecorations?.();
@@ -227,4 +226,3 @@ function startSnow() {
     canvas.remove();
   };
 }
-installTheme();
