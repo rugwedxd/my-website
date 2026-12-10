@@ -777,3 +777,50 @@ footer {
     transform: rotate(calc(-1 * var(--turn, 0deg)));
   }
 }
+
+.contacts {
+  display: flex;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+.contacts a {
+  border: 1px solid currentColor;
+  border-radius: 30px;
+  padding: 9px 20px;
+  font-weight: 600;
+}
+.contacts a:hover {
+  background: var(--bg);
+  color: var(--lime);
+}
+.ticker {
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--bg);
+  padding: 13px 0;
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font: 800 1.4rem/1.2 var(--display);
+  letter-spacing: .035em;
+}
+.ticker-track span::after {
+  content: "✳";
+  font: 1rem Arial, sans-serif;
+  margin: 0 2rem;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: marquee 42s linear infinite;
+  }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
