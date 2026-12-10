@@ -312,25 +312,6 @@ h2 span {
   color: var(--lime);
   margin-left: 5px;
 }
-.ticker {
-  overflow: hidden;
-  background: var(--lime);
-  color: var(--bg);
-  padding: 12px 0;
-}
-.ticker > div {
-  display: flex;
-  width: max-content;
-  animation: travel 40s linear infinite;
-}
-.ticker span {
-  font: 800 1.42rem var(--display);
-  white-space: pre;
-}
-.ticker i {
-  font: normal 1.05rem Arial;
-  padding: 0 1.3rem;
-}
 .section,
 .campus,
 .project {
@@ -395,6 +376,7 @@ h2 span {
 }
 .favorites {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   margin: 36px 0;
 }
@@ -651,11 +633,6 @@ footer {
     stroke-dashoffset: 0;
   }
 }
-@keyframes travel {
-  to {
-    transform: translateX(-25%);
-  }
-}
 @keyframes flip {
   from {
     opacity: 0;
@@ -739,7 +716,8 @@ footer {
     gap: 10px;
   }
   .favorites .lang {
-    padding: 12px;
+    gap: 8px;
+    padding: 10px;
   }
   nav {
     gap: 13px;
@@ -791,10 +769,11 @@ footer {
 }
 @media (prefers-reduced-motion: no-preference) {
   .favorites .lang:first-child {
-    transform: translateX(var(--spread, 0px)) rotate(var(--turn, 0deg));
+    transform-origin: top right;
+    transform: rotate(var(--turn, 0deg));
   }
   .favorites .lang:last-child {
-    transform: translateX(calc(-1 * var(--spread, 0px)))
-      rotate(calc(-1 * var(--turn, 0deg)));
+    transform-origin: top left;
+    transform: rotate(calc(-1 * var(--turn, 0deg)));
   }
 }

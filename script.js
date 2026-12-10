@@ -13,7 +13,6 @@ if (campus) {
           (innerHeight * 0.44),
       ),
     );
-    favourites.style.setProperty("--spread", (1 - focus) * 24 + "px");
     favourites.style.setProperty("--turn", (1 - focus) * 7 + "deg");
     const box = campus.getBoundingClientRect();
     const progress = Math.min(
