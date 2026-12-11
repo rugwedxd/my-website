@@ -1005,7 +1005,6 @@ a.build-card:hover h2 { color: var(--lime); }
 .holiday-player a { display:block; padding:5px 10px; font-size:.85rem; }
 /* Individually hinged stems and folded, serrated holly leaves. */
 .evergreen-canopy { position:fixed; inset:0; z-index:2147483647; overflow:hidden; isolation:isolate; }
-.evergreen-canopy::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 43% 31%,#44614c,#172e29 46%,#081c19 80%); }
 .tree-game::backdrop { background:rgba(4,21,16,.12); }
 .holly-stem {
   position:absolute; width:hypot(var(--arm-x), var(--arm-y)); height:5px;
@@ -1028,10 +1027,8 @@ a.build-card:hover h2 { color: var(--lime); }
 }
 .holly-leaf::after { transform:scaleY(-1); background:repeating-linear-gradient(145deg,transparent 0 14%,#92b99533 14.5%,transparent 15%),linear-gradient(165deg,#386c52,#0a392e 65%,#749572); }
 .holly-berries { position:absolute; width:clamp(8px,1.1vmin,16px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 32% 24%,#ffdfae,#d14540 24%,#8e2731 53%,#430e20); box-shadow:.8em .3em 0 -.06em #ac3038,.35em .9em 0 -.1em #792230,0 .3em .3em #14271d; }
-.evergreen-canopy.opening::before { animation:forest-light .95s ease both; }
 .evergreen-canopy.opening .holly-stem { animation:bough-release 1.42s var(--delay) cubic-bezier(.45,.02,.22,1) both; }
 .evergreen-canopy.opening .holly-leaf { animation:leaf-fold 1.2s var(--delay) ease-in both; }
-@keyframes forest-light { to { opacity:0; } }
 @keyframes bough-release { 15% {transform:rotate(-2deg) scaleX(1.03)} 100% {transform:rotate(var(--curl)) scale(.015,.35)} }
 @keyframes leaf-fold { to {transform:rotate(calc(var(--pitch) * 1.7)) rotateY(65deg)} }
 @media(prefers-reduced-motion:reduce) { .evergreen-canopy.opening {display:none} }
