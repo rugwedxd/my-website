@@ -232,7 +232,13 @@ function decorate() {
   let trimmed = false;
   try { trimmed = sessionStorage.getItem("trimmedTree") === "yes"; } catch {}
   if (trimmed) playerBox.hidden = false;
-  else game.showModal();
+  const canopy = document.createElement("div");
+  canopy.className = "evergreen-canopy";
+  canopy.setAttribute("aria-hidden", "true");
+  if (!trimmed) {
+    document.body.append(canopy);
+    game.showModal();
+  }
   finish.onclick = () => {
     game.close();
     try { sessionStorage.setItem("trimmedTree", "yes"); } catch {}
@@ -242,19 +248,8 @@ function decorate() {
       player.setVolume(50);
       player.playVideo();
     }
-    const burst = document.createElement("div");
-    burst.className = "holiday-burst";
-    burst.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 36; i++) {
-      const star = document.createElement("i");
-      const angle = i * Math.PI / 18;
-      star.textContent = i % 2 ? "❄" : "✦";
-      star.style.setProperty("--x", Math.cos(angle) * (25 + i % 5 * 5) + "vw");
-      star.style.setProperty("--y", Math.sin(angle) * 42 + "vh");
-      burst.append(star);
-    }
-    document.body.append(burst);
-    setTimeout(() => burst.remove(), 1200);
+    canopy.classList.add("opening");
+    canopy.addEventListener("animationend", () => canopy.remove(), { once: true });
     document.querySelector(".theme-switch").focus();
   };
   const stopSnow = startSnow();
@@ -266,7 +261,7 @@ function decorate() {
     }
     window.removeEventListener("resize", fitPlayer);
     player?.destroy?.();
-    for (const node of [lights, playerBox, game]) node.remove();
+    for (const node of [lights, playerBox, game, canopy]) node.remove();
   };
 }
 

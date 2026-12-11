@@ -1003,11 +1003,21 @@ a.build-card:hover h2 { color: var(--lime); }
 .holiday-player { position:fixed; z-index:16; bottom:16px; left:12px; width:min(320px,86vw); background:#102c23; color:#fff4dc; border:1px solid #b59a61; border-radius:8px; overflow:hidden; }
 .holiday-player iframe { display:block; width:100%; height:200px; border:0; }
 .holiday-player a { display:block; padding:5px 10px; font-size:.85rem; }
-.holiday-burst { pointer-events:none; position:fixed; inset:0; z-index:30; overflow:hidden; }
-.holiday-burst i { position:absolute; top:50%; left:50%; color:#ffdd82; font:2rem Georgia; animation:festive-burst 1.15s ease-out both; }
-.holiday-burst i:nth-child(odd) {color:white;}
-@keyframes festive-burst { from { transform:scale(.3); } to { transform:translate(var(--x),var(--y)) rotate(100deg); opacity:0; } }
-@media(prefers-reduced-motion:reduce) { .holiday-burst {display:none;} }
+/* Opaque evergreen panels screen the portfolio until the tree is finished. */
+.evergreen-canopy { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; pointer-events: auto; }
+.evergreen-canopy::before, .evergreen-canopy::after {
+  content: ""; position: absolute; inset: 0 49.9% 0 0;
+  background: linear-gradient(90deg, #02161226, #02161288), #092c26 url("assets/evergreen.webp") center / cover;
+}
+.evergreen-canopy::after { inset: 0 0 0 49.9%; transform: scaleX(-1); }
+.tree-game::backdrop { background: rgb(4 21 16 / 22%); }
+.evergreen-canopy.opening::before { animation: pine-left 1.1s cubic-bezier(.55,.05,.25,1) both; }
+.evergreen-canopy.opening::after { animation: pine-right 1.1s cubic-bezier(.55,.05,.25,1) both; }
+@keyframes pine-left { to { transform: translateX(-101%); } }
+@keyframes pine-right { to { transform: translateX(101%) scaleX(-1); } }
+@media (prefers-reduced-motion: reduce) {
+  .evergreen-canopy.opening::before, .evergreen-canopy.opening::after { animation-duration: 1ms; }
+}
 @media(max-width:760px) { .holiday-player { bottom:58px; width:min(260px,90vw); } }
 
 .holiday-player .record-grip { display:flex; align-items:center; gap:.6rem; padding:.65rem .85rem; color:#ffe4a5; background:#153e32; border-bottom:1px solid #b59a61; font-weight:700; touch-action:none; user-select:none; cursor:grab; }
