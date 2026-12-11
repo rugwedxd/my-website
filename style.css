@@ -1003,21 +1003,38 @@ a.build-card:hover h2 { color: var(--lime); }
 .holiday-player { position:fixed; z-index:16; bottom:16px; left:12px; width:min(320px,86vw); background:#102c23; color:#fff4dc; border:1px solid #b59a61; border-radius:8px; overflow:hidden; }
 .holiday-player iframe { display:block; width:100%; height:200px; border:0; }
 .holiday-player a { display:block; padding:5px 10px; font-size:.85rem; }
-/* Opaque evergreen panels screen the portfolio until the tree is finished. */
-.evergreen-canopy { position: fixed; inset: 0; z-index: 2147483647; overflow: hidden; pointer-events: auto; }
-.evergreen-canopy::before, .evergreen-canopy::after {
-  content: ""; position: absolute; inset: 0 49.9% 0 0;
-  background: linear-gradient(90deg, #02161226, #02161288), #092c26 url("assets/evergreen.webp") center / cover;
+/* Individually hinged stems and folded, serrated holly leaves. */
+.evergreen-canopy { position:fixed; inset:0; z-index:2147483647; overflow:hidden; isolation:isolate; }
+.evergreen-canopy::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 43% 31%,#44614c,#172e29 46%,#081c19 80%); }
+.tree-game::backdrop { background:rgba(4,21,16,.12); }
+.holly-stem {
+  position:absolute; width:hypot(var(--arm-x), var(--arm-y)); height:5px;
+  background:linear-gradient(#ac9665,#584d32 45%,#302e23); border-radius:80%;
+  transform-origin:0 50%; rotate:atan2(var(--arm-y),var(--arm-x));
+  perspective:800px;
 }
-.evergreen-canopy::after { inset: 0 0 0 49.9%; transform: scaleX(-1); }
-.tree-game::backdrop { background: rgb(4 21 16 / 22%); }
-.evergreen-canopy.opening::before { animation: pine-left 1.1s cubic-bezier(.55,.05,.25,1) both; }
-.evergreen-canopy.opening::after { animation: pine-right 1.1s cubic-bezier(.55,.05,.25,1) both; }
-@keyframes pine-left { to { transform: translateX(-101%); } }
-@keyframes pine-right { to { transform: translateX(101%) scaleX(-1); } }
-@media (prefers-reduced-motion: reduce) {
-  .evergreen-canopy.opening::before, .evergreen-canopy.opening::after { animation-duration: 1ms; }
+.holly-leaf {
+  position:absolute; top:50%; width:30%; aspect-ratio:2.12;
+  transform-origin:0 50%; translate:0 -50%;
+  transform:rotate(var(--pitch)) rotateY(var(--tilt));
+  filter:drop-shadow(2px 6px 4px #051c1b88);
 }
+.holly-leaf::before,.holly-leaf::after {
+  content:""; position:absolute; inset:0;
+  clip-path:polygon(0 50%,8% 43%,16% 27%,22% 33%,34% 7%,41% 21%,57% 0,62% 17%,77% 9%,80% 25%,100% 50%);
+  background:repeating-linear-gradient(147deg,transparent 0 13%,#c8e0a333 13.6%,transparent 14.5%),
+    radial-gradient(ellipse at 55% 41%,#91ac80 0%,#548666 18%,#28634f 44%,#113c33 75%);
+  filter:brightness(calc(.8 + var(--tone)));
+}
+.holly-leaf::after { transform:scaleY(-1); background:repeating-linear-gradient(145deg,transparent 0 14%,#92b99533 14.5%,transparent 15%),linear-gradient(165deg,#386c52,#0a392e 65%,#749572); }
+.holly-berries { position:absolute; width:clamp(8px,1.1vmin,16px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 32% 24%,#ffdfae,#d14540 24%,#8e2731 53%,#430e20); box-shadow:.8em .3em 0 -.06em #ac3038,.35em .9em 0 -.1em #792230,0 .3em .3em #14271d; }
+.evergreen-canopy.opening::before { animation:forest-light .95s ease both; }
+.evergreen-canopy.opening .holly-stem { animation:bough-release 1.42s var(--delay) cubic-bezier(.45,.02,.22,1) both; }
+.evergreen-canopy.opening .holly-leaf { animation:leaf-fold 1.2s var(--delay) ease-in both; }
+@keyframes forest-light { to { opacity:0; } }
+@keyframes bough-release { 15% {transform:rotate(-2deg) scaleX(1.03)} 100% {transform:rotate(var(--curl)) scale(.015,.35)} }
+@keyframes leaf-fold { to {transform:rotate(calc(var(--pitch) * 1.7)) rotateY(65deg)} }
+@media(prefers-reduced-motion:reduce) { .evergreen-canopy.opening {display:none} }
 @media(max-width:760px) { .holiday-player { bottom:58px; width:min(260px,90vw); } }
 
 .holiday-player .record-grip { display:flex; align-items:center; gap:.6rem; padding:.65rem .85rem; color:#ffe4a5; background:#153e32; border-bottom:1px solid #b59a61; font-weight:700; touch-action:none; user-select:none; cursor:grab; }

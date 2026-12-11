@@ -236,6 +236,36 @@ function decorate() {
   canopy.className = "evergreen-canopy";
   canopy.setAttribute("aria-hidden", "true");
   if (!trimmed) {
+    // Root each stem outside the viewport and aim its tip toward the tree.
+    for (let i = 0; i < 18; i++) {
+      const angle = (i * 137.508) * Math.PI / 180;
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      const stem = document.createElement("div");
+      stem.className = "holly-stem";
+      const distance = 1.12 / Math.max(Math.abs(dx), Math.abs(dy));
+      const x = dx * distance * 50, y = dy * distance * 50;
+      stem.style.left = (50 + x) + "%";
+      stem.style.top = (50 + y) + "%";
+      // CSS viewport units keep the branch aimed correctly after rotation or resize.
+      stem.style.setProperty("--arm-x", -x + "vw");
+      stem.style.setProperty("--arm-y", -y + "vh");
+      stem.style.setProperty("--curl", (i % 2 ? 48 : -54) + "deg");
+      stem.style.setProperty("--delay", (i % 5) * 65 + "ms");
+      stem.style.setProperty("--tone", (i % 3) * 9 + "%");
+      for (let j = 0; j < 9; j++) {
+        const leaf = document.createElement("i");
+        leaf.className = "holly-leaf";
+        leaf.style.left = (j * 9.6) + "%";
+        leaf.style.setProperty("--pitch", ((j % 2 ? -1 : 1) * (24 + (i + j) % 5 * 5)) + "deg");
+        leaf.style.setProperty("--tilt", ((i + j) % 4 * 8 - 14) + "deg");
+        stem.append(leaf);
+      }
+      const berries = document.createElement("b");
+      berries.className = "holly-berries";
+      berries.style.left = (48 + i % 6 * 5) + "%";
+      stem.append(berries);
+      canopy.append(stem);
+    }
     document.body.append(canopy);
     game.showModal();
   }
@@ -249,7 +279,7 @@ function decorate() {
       player.playVideo();
     }
     canopy.classList.add("opening");
-    canopy.addEventListener("animationend", () => canopy.remove(), { once: true });
+    setTimeout(() => canopy.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1800);
     document.querySelector(".theme-switch").focus();
   };
   const stopSnow = startSnow();
