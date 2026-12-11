@@ -1009,3 +1009,8 @@ a.build-card:hover h2 { color: var(--lime); }
 @keyframes festive-burst { from { transform:scale(.3); } to { transform:translate(var(--x),var(--y)) rotate(100deg); opacity:0; } }
 @media(prefers-reduced-motion:reduce) { .holiday-burst {display:none;} }
 @media(max-width:760px) { .holiday-player { bottom:58px; width:min(260px,90vw); } }
+
+.holiday-player .record-grip { display:flex; align-items:center; gap:.6rem; padding:.65rem .85rem; color:#ffe4a5; background:#153e32; border-bottom:1px solid #b59a61; font-weight:700; touch-action:none; user-select:none; cursor:grab; }
+.record-grip b { margin-left:auto; }
+.record-grip:active { cursor:grabbing; }
+.record-grip:focus-visible { outline:2px solid gold; outline-offset:-3px; }

@@ -174,8 +174,36 @@ function decorate() {
   const playerBox = document.createElement("aside");
   playerBox.className = "holiday-player";
   playerBox.hidden = true;
-  playerBox.innerHTML = '<div class="video-slot"></div><a href="https://www.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">Wham! · Last Christmas ↗</a>';
+  playerBox.innerHTML = '<div class="record-grip" tabindex="0" role="group" aria-label="Move music player. Drag or use arrow keys."><span aria-hidden="true">✦</span> Christmas radio <b aria-hidden="true">⠿</b></div><div class="video-slot"></div><a href="https://www.youtube.com/watch?v=MLrx0P8p_s8" target="_blank" rel="noopener">Wham! · Last Christmas ↗</a>';
   document.body.append(playerBox);
+  const grip = playerBox.querySelector(".record-grip");
+  const move = (x, y) => {
+    const limit = (n, max) => Math.max(0, Math.min(n, max));
+    playerBox.style.left = limit(x, innerWidth - playerBox.offsetWidth) + "px";
+    playerBox.style.top = limit(y, innerHeight - playerBox.offsetHeight) + "px";
+    playerBox.style.bottom = "auto";
+  };
+  let offset;
+  grip.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    offset = [event.clientX - playerBox.offsetLeft, event.clientY - playerBox.offsetTop];
+    grip.setPointerCapture(event.pointerId);
+  };
+  grip.onpointermove = event => {
+    if (offset && grip.hasPointerCapture(event.pointerId))
+      move(event.clientX - offset[0], event.clientY - offset[1]);
+  };
+  grip.onlostpointercapture = () => { offset = null; };
+  grip.onkeydown = event => {
+    const delta = {ArrowLeft:[-20,0], ArrowRight:[20,0], ArrowUp:[0,-20], ArrowDown:[0,20]}[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    move(playerBox.offsetLeft + delta[0], playerBox.offsetTop + delta[1]);
+  };
+  const fitPlayer = () => {
+    if (playerBox.style.top && !playerBox.hidden) move(playerBox.offsetLeft, playerBox.offsetTop);
+  };
+  window.addEventListener("resize", fitPlayer);
   let player;
   let requested = false;
   let position = 0;
@@ -183,10 +211,10 @@ function decorate() {
   function preparePlayer() {
     if (!game.isConnected) return;
     player = new YT.Player(playerBox.querySelector(".video-slot"), {
-      videoId: "E8gmARGvPlI",
-      playerVars: { playsinline: 1, loop: 1, playlist: "E8gmARGvPlI", start: Math.floor(position) },
+      videoId: "MLrx0P8p_s8",
+      playerVars: { controls: 0, disablekb: 1, fs: 0, playsinline: 1, loop: 1, playlist: "MLrx0P8p_s8", start: Math.floor(position) },
       events: { onReady(event) {
-        event.target.setVolume(5);
+        event.target.setVolume(50);
         if (requested) event.target.playVideo();
       }}
     });
@@ -211,7 +239,7 @@ function decorate() {
     requested = true;
     playerBox.hidden = false;
     if (player?.playVideo) {
-      player.setVolume(5);
+      player.setVolume(50);
       player.playVideo();
     }
     const burst = document.createElement("div");
@@ -236,6 +264,7 @@ function decorate() {
     if (player?.getCurrentTime) {
       try { sessionStorage.setItem("holidayPosition", player.getCurrentTime()); } catch {}
     }
+    window.removeEventListener("resize", fitPlayer);
     player?.destroy?.();
     for (const node of [lights, playerBox, game]) node.remove();
   };
