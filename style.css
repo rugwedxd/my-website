@@ -1038,3 +1038,12 @@ a.build-card:hover h2 { color: var(--lime); }
 .record-grip b { margin-left:auto; }
 .record-grip:active { cursor:grabbing; }
 .record-grip:focus-visible { outline:2px solid gold; outline-offset:-3px; }
+
+@media (any-pointer: fine) {
+  html.christmas, html.christmas dialog, html.christmas dialog::backdrop {
+    cursor: url("assets/candy-cane.svg") 3 3, auto;
+  }
+  html.christmas :is(a[href], button:enabled, [role="button"]) {
+    cursor: url("assets/candy-cane-link.svg") 3 3, pointer;
+  }
+}
