@@ -63,7 +63,7 @@ if (shelf) {
   new ResizeObserver(updateButtons).observe(shelf);
   updateButtons();
 }
-const viewer = document.querySelector("dialog");
+const viewer = document.querySelector("dialog:not(.tree-game)");
 if (viewer) {
   const image = viewer.querySelector("img");
   const title = viewer.querySelector("h3");
@@ -111,6 +111,7 @@ function installTheme() {
   apply(enabled);
   toggle.onclick = () => {
     enabled = !enabled;
+    try { sessionStorage.removeItem("trimmedTree"); } catch {}
     apply(enabled);
     try { localStorage.setItem("christmas", enabled ? "on" : "off"); } catch {}
   };
@@ -133,16 +134,13 @@ function decorate() {
     lights.append(bulb);
   }
   document.querySelector("header").after(lights);
-  const launch = document.createElement("button");
-  launch.className = "tree-launch";
-  launch.textContent = "Decorate tree ⭐";
   const game = document.createElement("dialog");
   game.className = "tree-game";
-  game.setAttribute("aria-label","Decorate the tree");
-  game.innerHTML = '<button class="close" aria-label="Close tree">×</button><h2>Trim the tree</h2><p aria-live="polite"></p><div class="fir"></div><button class="primary">Start over</button>';
-  document.body.append(launch, game);
-  launch.onclick = () => game.showModal();
-  game.querySelector(".close").onclick = () => game.close();
+  game.setAttribute("aria-label", "Decorate the tree");
+  game.innerHTML = '<h2>Trim the tree</h2><p aria-live="polite"></p><div class="fir"></div><button class="primary" disabled>Merry Christmas 🎄</button>';
+  document.body.append(game);
+  game.addEventListener("cancel", event => event.preventDefault());
+  const finish = game.querySelector(".primary");
   const fir = game.querySelector(".fir");
   const status = game.querySelector("p");
   const ornaments = ["🔴","🎁","🔔","🟡","🎀","❄️"];
@@ -166,18 +164,80 @@ function decorate() {
           spot.setAttribute("aria-label","Change ornament " + spot.textContent);
           status.textContent = left ? left + " left. Tap an ornament to swap it." : "⭐ Merry Christmas! You lit up the tree.";
           fir.classList.toggle("complete", left === 0);
+          finish.disabled = left !== 0;
         };
         fir.append(spot);
       }
     }
   }
   reset();
-  game.querySelector(".primary").onclick = reset;
+  const playerBox = document.createElement("aside");
+  playerBox.className = "holiday-player";
+  playerBox.hidden = true;
+  playerBox.innerHTML = '<div class="video-slot"></div><a href="https://www.youtube.com/watch?v=E8gmARGvPlI" target="_blank" rel="noopener">Wham! · Last Christmas ↗</a>';
+  document.body.append(playerBox);
+  let player;
+  let requested = false;
+  let position = 0;
+  try { position = Number(sessionStorage.getItem("holidayPosition")) || 0; } catch {}
+  function preparePlayer() {
+    if (!game.isConnected) return;
+    player = new YT.Player(playerBox.querySelector(".video-slot"), {
+      videoId: "E8gmARGvPlI",
+      playerVars: { playsinline: 1, loop: 1, playlist: "E8gmARGvPlI", start: Math.floor(position) },
+      events: { onReady(event) {
+        event.target.setVolume(5);
+        if (requested) event.target.playVideo();
+      }}
+    });
+  }
+  if (window.YT?.Player) preparePlayer();
+  else {
+    window.onYouTubeIframeAPIReady = preparePlayer;
+    if (!document.querySelector("script[data-holiday-api]")) {
+      const api = document.createElement("script");
+      api.dataset.holidayApi = "";
+      api.src = "https://www.youtube.com/iframe_api";
+      document.head.append(api);
+    }
+  }
+  let trimmed = false;
+  try { trimmed = sessionStorage.getItem("trimmedTree") === "yes"; } catch {}
+  if (trimmed) playerBox.hidden = false;
+  else game.showModal();
+  finish.onclick = () => {
+    game.close();
+    try { sessionStorage.setItem("trimmedTree", "yes"); } catch {}
+    requested = true;
+    playerBox.hidden = false;
+    if (player?.playVideo) {
+      player.setVolume(5);
+      player.playVideo();
+    }
+    const burst = document.createElement("div");
+    burst.className = "holiday-burst";
+    burst.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 36; i++) {
+      const star = document.createElement("i");
+      const angle = i * Math.PI / 18;
+      star.textContent = i % 2 ? "❄" : "✦";
+      star.style.setProperty("--x", Math.cos(angle) * (25 + i % 5 * 5) + "vw");
+      star.style.setProperty("--y", Math.sin(angle) * 42 + "vh");
+      burst.append(star);
+    }
+    document.body.append(burst);
+    setTimeout(() => burst.remove(), 1200);
+    document.querySelector(".theme-switch").focus();
+  };
   const stopSnow = startSnow();
   return () => {
     stopSnow();
     game.close();
-    for (const node of [lights, launch, game]) node.remove();
+    if (player?.getCurrentTime) {
+      try { sessionStorage.setItem("holidayPosition", player.getCurrentTime()); } catch {}
+    }
+    player?.destroy?.();
+    for (const node of [lights, playerBox, game]) node.remove();
   };
 }
 

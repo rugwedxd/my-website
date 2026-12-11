@@ -998,3 +998,14 @@ a.build-card:hover h2 { color: var(--lime); }
 }
 .fir button:hover { filter: drop-shadow(0 0 6px gold); }
 .fir.complete { filter: drop-shadow(0 0 10px #ffd56180); }
+.tree-game .primary:disabled { opacity:.45; cursor:default; }
+.tree-game { max-height:90dvh; overflow:auto; }
+.holiday-player { position:fixed; z-index:16; bottom:16px; left:12px; width:min(320px,86vw); background:#102c23; color:#fff4dc; border:1px solid #b59a61; border-radius:8px; overflow:hidden; }
+.holiday-player iframe { display:block; width:100%; height:200px; border:0; }
+.holiday-player a { display:block; padding:5px 10px; font-size:.85rem; }
+.holiday-burst { pointer-events:none; position:fixed; inset:0; z-index:30; overflow:hidden; }
+.holiday-burst i { position:absolute; top:50%; left:50%; color:#ffdd82; font:2rem Georgia; animation:festive-burst 1.15s ease-out both; }
+.holiday-burst i:nth-child(odd) {color:white;}
+@keyframes festive-burst { from { transform:scale(.3); } to { transform:translate(var(--x),var(--y)) rotate(100deg); opacity:0; } }
+@media(prefers-reduced-motion:reduce) { .holiday-burst {display:none;} }
+@media(max-width:760px) { .holiday-player { bottom:58px; width:min(260px,90vw); } }
